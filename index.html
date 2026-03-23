@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoundIt! | Community Lost & Found Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Dosis:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Tipografia Personalizada */
+        h1, h2, h3, h4, button { font-family: 'Unbounded', sans-serif; }
+        p, span, label, input, textarea { font-family: 'Dosis', sans-serif; }
+        
+        /* Efeitos Visuais Modernos (Neomorfismo Suave e Vidro) */
+        .glass-blue { background: rgba(56, 189, 248, 0.03); backdrop-filter: blur(8px); border: 1px solid rgba(56, 189, 248, 0.15); }
+        .glass-orange { background: rgba(249, 115, 22, 0.03); backdrop-filter: blur(8px); border: 1px solid rgba(249, 115, 22, 0.1); }
+        
+        /* Animações e Utilitários */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        @keyframes fadeInScale { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        .animate-modal { animation: fadeInScale 0.3s ease-out forwards; }
+    </style>
+</head>
+<body class="bg-[#F1F5F9] text-[#1E293B] min-h-screen">
+
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm p-4 border-b border-slate-100">
+        <div class="max-w-7xl mx-auto flex justify-between items-center px-4">
+            <h1 class="text-3xl font-900 text-[#0F172A] tracking-tighter cursor-pointer flex items-center gap-2" onclick="window.location.reload()">
+                Found<span class="text-[#38BDF8]">It!</span> 🐾
+            </h1>
+            <button onclick="toggleModal()" class="bg-[#38BDF8] text-white px-8 py-4 rounded-full text-xs font-bold shadow-lg shadow-blue-100 hover:bg-[#0EA5E9] hover:scale-105 transition-all">
+                + REPORT SOMETHING
+            </button>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-6 py-12">
+        
+        <div class="text-center mb-16 bg-white p-12 rounded-[50px] shadow-xl border border-slate-50 relative overflow-hidden">
+            <div class="absolute -top-10 -right-10 w-40 h-40 bg-[#38BDF8]/10 rounded-full blur-3xl"></div>
+            <span class="text-[#F97316] font-bold text-xs uppercase tracking-[0.2em] mb-4 block">Neighbor to Neighbor Help</span>
+            <h2 class="text-4xl md:text-6xl font-900 text-[#0F172A] mb-6 leading-[1.1]">Did you lose or <br> find something?</h2>
+            <p class="text-slate-500 text-xl max-w-2xl mx-auto font-medium">Connecting hearts and homes in your community. Real help, real fast.</p>
+        </div>
+
+        <section class="mb-16">
+            <div class="flex items-center gap-4 overflow-x-auto pb-6 no-scrollbar">
+                <button onclick="filterItems('all')" class="flex items-center gap-3 bg-[#0F172A] text-white px-8 py-5 rounded-[24px] text-xs font-bold shadow-xl whitespace-nowrap">🌈 ALL ITEMS</button>
+                <button onclick="filterItems('pets')" class="flex items-center gap-3 bg-white border-2 border-slate-100 text-slate-600 px-8 py-5 rounded-[24px] text-xs font-bold hover:border-[#F97316] hover:text-[#F97316] transition-all whitespace-nowrap">🐾 PETS</button>
+                <button onclick="filterItems('documents')" class="flex items-center gap-3 bg-white border-2 border-slate-100 text-slate-600 px-8 py-5 rounded-[24px] text-xs font-bold hover:border-[#F97316] hover:text-[#F97316] transition-all whitespace-nowrap">🪪 DOCUMENTS</button>
+                <button onclick="filterItems('keys')" class="flex items-center gap-3 bg-white border-2 border-slate-100 text-slate-600 px-8 py-5 rounded-[24px] text-xs font-bold hover:border-[#F97316] hover:text-[#F97316] transition-all whitespace-nowrap">🔑 KEYS</button>
+                <button onclick="filterItems('tech')" class="flex items-center gap-3 bg-white border-2 border-slate-100 text-slate-600 px-8 py-5 rounded-[24px] text-xs font-bold hover:border-[#F97316] hover:text-[#F97316] transition-all whitespace-nowrap">📱 TECH</button>
+            </div>
+            <section class="mb-16 bg-gradient-to-br from-[#38BDF8]/5 to-[#F97316]/5 rounded-[50px] p-10 border-2 border-dashed border-slate-200">
+    <div class="max-w-4xl mx-auto">
+        <div class="flex flex-col md:flex-row items-center gap-10">
+            <div class="flex-1 space-y-6">
+                <h3 class="text-3xl font-900 text-[#0F172A] flex items-center gap-3">
+                    What is Found<span class="text-[#38BDF8]">It!</span>? 🤔
+                </h3>
+                <p class="text-slate-600 text-lg leading-relaxed font-medium">
+                    FoundIt! is a **community-driven hub** designed to reconnect people with their lost belongings and beloved pets. In a world where we often lose track of things, we believe in the power of neighborly kindness to bring them back home.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
+                    <div class="bg-white p-6 rounded-[30px] shadow-sm border border-slate-100">
+                        <span class="text-2xl mb-2 block">📢</span>
+                        <h4 class="font-bold text-[#F97316] mb-1">Report</h4>
+                        <p class="text-xs text-slate-500 font-semibold">Post details about what you found or lost.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-[30px] shadow-sm border border-slate-100">
+                        <span class="text-2xl mb-2 block">🔍</span>
+                        <h4 class="font-bold text-[#38BDF8] mb-1">Search</h4>
+                        <p class="text-xs text-slate-500 font-semibold">Filter by category to find matches near you.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-[30px] shadow-sm border border-slate-100">
+                        <span class="text-2xl mb-2 block">🤝</span>
+                        <h4 class="font-bold text-[#22C55E] mb-1">Connect</h4>
+                        <p class="text-xs text-slate-500 font-semibold">Get in touch directly to arrange the return.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+        </section>
+
+        <div id="itemFeed" class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+            
+            <div class="item-card pets bg-white rounded-[48px] p-7 shadow-2xl border-t-[10px] border-[#F97316] hover:translate-y-[-5px] transition-all duration-300">
+                <div class="h-72 bg-slate-100 rounded-[30px] mb-8 overflow-hidden border-4 border-[#FED7AA]">
+                    <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=800&q=80" alt="Max, Beagle" class="w-full h-full object-cover">
+                </div>
+                <div class="flex items-center justify-between mb-6">
+                    <span class="bg-[#FFF7ED] text-[#F97316] text-[10px] font-bold px-5 py-2 rounded-full uppercase italic border border-[#FDBA74]">MISSING</span>
+                    <span class="text-slate-400 text-xs font-semibold uppercase tracking-widest italic">MARCH 20, 2026</span>
+                </div>
+                <h3 class="text-3xl font-700 text-[#0F172A] mb-3">Max (Beagle)</h3>
+                <p class="text-slate-500 text-lg mb-8 font-medium">Lost near Central Park. Friendly but scared.</p>
+                <div class="space-y-3 glass-orange p-5 rounded-[25px] mb-8 text-sm">
+                    <div><span class="text-[#F97316] font-bold">📍 LOST AT:</span> <span class="font-semibold text-slate-700">Garden Ave</span></div>
+                    <div><span class="text-[#F97316] font-bold">👤 OWNER:</span> <span class="font-semibold text-slate-700">Sarah Miller</span></div>
+                </div>
+                <div class="bg-slate-50 border border-slate-100 rounded-[25px] p-5 mb-8 text-xs">
+                    <p class="text-[#38BDF8] font-black uppercase mb-2">Primary Phone</p>
+                    <p class="font-bold text-sm">(11) 98888-7777</p>
+                </div>
+                <a href="https://wa.me/5511988887777" target="_blank" class="w-full inline-flex items-center justify-center bg-[#22C55E] text-white py-5 rounded-[20px] font-bold text-xl hover:bg-[#16A34A] shadow-xl shadow-green-100 transition-all">I FOUND MAX! 🐾</a>
+            </div>
+
+            <div class="item-card pets bg-white rounded-[48px] p-7 shadow-2xl border-t-[10px] border-[#F97316] hover:translate-y-[-5px] transition-all duration-300">
+                <div class="h-72 bg-slate-100 rounded-[30px] mb-8 overflow-hidden border-4 border-[#FED7AA]">
+                    <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=80" alt="Luna, Gata Calico" class="w-full h-full object-cover">
+                </div>
+                <div class="flex items-center justify-between mb-6">
+                    <span class="bg-[#FFF7ED] text-[#F97316] text-[10px] font-bold px-5 py-2 rounded-full uppercase italic border border-[#FDBA74]">MISSING</span>
+                    <span class="text-slate-400 text-xs font-semibold uppercase tracking-widest italic">MARCH 21, 2026</span>
+                </div>
+                <h3 class="text-3xl font-700 text-[#0F172A] mb-3">Luna (Calico)</h3>
+                <p class="text-slate-500 text-lg mb-8 font-medium">Last seen near Elm Street. Calico pattern.</p>
+                <div class="space-y-3 glass-orange p-5 rounded-[25px] mb-8 text-sm">
+                    <div><span class="text-[#F97316] font-bold">📍 LOST AT:</span> <span class="font-semibold text-slate-700">Elm St / Metro</span></div>
+                    <div><span class="text-[#F97316] font-bold">👤 OWNER:</span> <span class="font-semibold text-slate-700">Erica F.</span></div>
+                </div>
+                <div class="bg-slate-50 border border-slate-100 rounded-[25px] p-5 mb-8 text-xs">
+                    <p class="text-[#38BDF8] font-black uppercase mb-2">WhatsApp</p>
+                    <p class="font-bold text-sm">(11) 97777-6666</p>
+                </div>
+                <a href="https://wa.me/5511977776666" target="_blank" class="w-full inline-flex items-center justify-center bg-[#22C55E] text-white py-5 rounded-[20px] font-bold text-xl hover:bg-[#16A34A] shadow-xl shadow-green-100 transition-all">I FOUND LUNA! 🐱</a>
+            </div>
+
+            <div class="item-card documents bg-white rounded-[48px] p-7 shadow-2xl border-t-[10px] border-[#38BDF8] hover:translate-y-[-5px] transition-all duration-300">
+                <div class="h-72 bg-slate-50 rounded-[30px] mb-8 flex items-center justify-center text-slate-300 border-4 border-[#BAE6FD] overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1594911771146-5f5c869e8b7c?auto=format&fit=crop&w=800&q=80" alt="Driver's License" class="w-full h-full object-cover">
+                </div>
+                <div class="flex items-center justify-between mb-6">
+                    <span class="bg-[#F0F9FF] text-[#38BDF8] text-[10px] font-bold px-5 py-2 rounded-full uppercase italic border border-[#7DD3FC]">FOUND</span>
+                    <span class="text-slate-400 text-xs font-semibold uppercase tracking-widest italic">MARCH 22, 2026</span>
+                </div>
+                <h3 class="text-3xl font-700 text-[#0F172A] mb-3">Driver's License</h3>
+                <p class="text-slate-500 text-lg mb-8 font-medium">Found near Metro Station Exit B.</p>
+                <div class="space-y-3 glass-blue p-5 rounded-[25px] mb-8 text-sm">
+                    <div><span class="text-[#38BDF8] font-bold">📍 FOUND AT:</span> <span class="font-semibold text-slate-700">Metro Exit B</span></div>
+                    <div><span class="text-[#38BDF8] font-bold">👤 FINDER:</span> <span class="font-semibold text-slate-700">Erica Fidelis</span></div>
+                </div>
+                <div class="bg-slate-50 border border-slate-100 rounded-[25px] p-5 mb-8 text-xs text-center">
+                    <p class="text-slate-400 font-medium italic">Contact finder via secure button</p>
+                </div>
+                <button class="w-full inline-flex items-center justify-center bg-[#38BDF8] text-white py-5 rounded-[20px] font-bold text-xl hover:bg-[#0EA5E9] shadow-xl shadow-blue-100 transition-all">IT'S MINE! 👤</button>
+            </div>
+
+            <div class="item-card documents bg-white rounded-[48px] p-7 shadow-2xl border-t-[10px] border-[#38BDF8] hover:translate-y-[-5px] transition-all duration-300">
+                <div class="h-72 bg-slate-50 rounded-[30px] mb-8 overflow-hidden border-4 border-[#BAE6FD]">
+                    <img src="https://images.unsplash.com/photo-1579781354199-1f2214436577?auto=format&fit=crop&w=800&q=80" alt="Passport" class="w-full h-full object-cover">
+                </div>
+                <div class="flex items-center justify-between mb-6">
+                    <span class="bg-[#FDBA74]/10 text-[#F97316] text-[10px] font-bold px-5 py-2 rounded-full uppercase italic border border-[#FDBA74]">MISSING</span>
+                    <span class="text-slate-400 text-xs font-semibold uppercase tracking-widest italic">MARCH 23, 2026</span>
+                </div>
+                <h3 class="text-3xl font-700 text-[#0F172A] mb-3">Passport</h3>
+                <p class="text-slate-500 text-lg mb-8 font-medium">Lost near Airport Check-in.</p>
+                <div class="space-y-3 glass-orange p-5 rounded-[25px] mb-8 text-sm">
+                    <div><span class="text-[#F97316] font-bold">📍 LOST AT:</span> <span class="font-semibold text-slate-700">Airport Check-in</span></div>
+                    <div><span class="text-[#F97316] font-bold">👤 OWNER:</span> <span class="font-semibold text-slate-700">Sarah Miller</span></div>
+                </div>
+                <div class="bg-slate-50 border border-slate-100 rounded-[25px] p-5 mb-8 text-xs text-center">
+                    <p class="text-slate-400 font-medium italic">Contact owner via phone</p>
+                </div>
+                <button class="w-full inline-flex items-center justify-center bg-[#F97316] text-white py-5 rounded-[20px] font-bold text-xl hover:bg-[#EA580C] shadow-xl shadow-orange-100 transition-all">FOUND PASSPORT! 🪪</button>
+            </div>
+
+            <div class="item-card keys bg-white rounded-[48px] p-7 shadow-2xl border-t-[10px] border-[#38BDF8] hover:translate-y-[-5px] transition-all duration-300">
+                <div class="h-72 bg-slate-50 rounded-[30px] mb-8 overflow-hidden border-4 border-[#BAE6FD]">
+                    <img src="https://images.unsplash.com/photo-1621252179124-b7be9e79435c?auto=format&fit=crop&w=800&q=80" alt="Car Keys" class="w-full h-full object-cover">
+                </div>
+                <div class="flex items-center justify-between mb-6">
+                    <span class="bg-[#F0F9FF] text-[#38BDF8] text-[10px] font-bold px-5 py-2 rounded-full uppercase italic border border-[#7DD3FC]">FOUND</span>
+                    <span class="text-slate-400 text-xs font-semibold uppercase tracking-widest italic">MARCH 22, 2026</span>
+                </div>
+                <h3 class="text-3xl font-700 text-[#0F172A] mb-3">Car Keys (Fob)</h3>
+                <p class="text-slate-500 text-lg mb-8 font-medium">Found in Central Park, near playground.</p>
+                <div class="space-y-3 glass-blue p-5 rounded-[25px] mb-8 text-sm">
+                    <div><span class="text-[#38BDF8] font-bold">📍 FOUND AT:</span> <span class="font-semibold text-slate-700">Central Park (Play)</span></div>
+                    <div><span class="text-[#38BDF8] font-bold">👤 FINDER:</span> <span class="font-semibold text-slate-700">Mike Thompson</span></div>
+                </div>
+                <button class="w-full inline-flex items-center justify-center bg-[#38BDF8] text-white py-5 rounded-[20px] font-bold text-xl hover:bg-[#0EA5E9] shadow-xl shadow-blue-100 transition-all">CLAIM KEYS! 🔑</button>
+            </div>
+
+            <div class="item-card keys bg-white rounded-[48px] p-7 shadow-2xl border-t-[10px] border-[#FDBA74] hover:translate-y-[-5px] transition-all duration-300">
+                <div class="h-72 bg-slate-50 rounded-[30px] mb-8 overflow-hidden border-4 border-[#FED7AA]">
+                    <img src="https://images.unsplash.com/photo-1579308101456-5eb32662c19e?auto=format&fit=crop&w=800&q=80" alt="Home Keys" class="w-full h-full object-cover">
+                </div>
+                <div class="flex items-center justify-between mb-6">
+                    <span class="bg-[#FFF7ED] text-[#F97316] text-[10px] font-bold px-5 py-2 rounded-full uppercase italic border border-[#FDBA74]">MISSING</span>
+                    <span class="text-slate-400 text-xs font-semibold uppercase tracking-widest italic">MARCH 23, 2026</span>
+                </div>
+                <h3 class="text-3xl font-700 text-[#0F172A] mb-3">House Keys</h3>
+                <p class="text-slate-500 text-lg mb-8 font-medium">Lost in Garden Ave area.</p>
+                <div class="space-y-3 glass-orange p-5 rounded-[25px] mb-8 text-sm">
+                    <div><span class="text-[#F97316] font-bold">📍 LOST AT:</span> <span class="font-semibold text-slate-700">Garden Ave</span></div>
+                    <div><span class="text-[#F97316] font-bold">👤 OWNER:</span> <span class="font-semibold text-slate-700">Sarah Miller</span></div>
+                </div>
+                <button class="w-full inline-flex items-center justify-center bg-[#F97316] text-white py-5 rounded-[20px] font-bold text-xl hover:bg-[#EA580C] shadow-xl shadow-orange-100 transition-all">FOUND KEYS! 🔑</button>
+            </div>
+
+            <div class="item-card tech bg-white rounded-[48px] p-7 shadow-2xl border-t-[10px] border-[#38BDF8] hover:translate-y-[-5px] transition-all duration-300">
+                <div class="h-72 bg-slate-50 rounded-[30px] mb-8 overflow-hidden border-4 border-[#BAE6FD]">
+                    <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80" alt="iPhone" class="w-full h-full object-cover">
+                </div>
+                <div class="flex items-center justify-between mb-6">
+                    <span class="bg-[#F0F9FF] text-[#38BDF8] text-[10px] font-bold px-5 py-2 rounded-full uppercase italic border border-[#7DD3FC]">FOUND</span>
+                    <span class="text-slate-400 text-xs font-semibold uppercase tracking-widest italic">MARCH 22, 2026</span>
+                </div>
+                <h3 class="text-3xl font-700 text-[#0F172A] mb-3">iPhone 14 (Black)</h3>
+                <p class="text-slate-500 text-lg mb-8 font-medium">Found near City Hall plaza.</p>
+                <div class="space-y-3 glass-blue p-5 rounded-[25px] mb-8 text-sm">
+                    <div><span class="text-[#38BDF8] font-bold">📍 FOUND AT:</span> <span class="font-semibold text-slate-700">City Hall</span></div>
+                    <div><span class="text-[#38BDF8] font-bold">👤 FINDER:</span> <span class="font-semibold text-slate-700">Alex Jones</span></div>
+                </div>
+                <button class="w-full inline-flex items-center justify-center bg-[#38BDF8] text-white py-5 rounded-[20px] font-bold text-xl hover:bg-[#0EA5E9] shadow-xl shadow-blue-100 transition-all">IT'S MY PHONE! 📱</button>
+            </div>
+
+            <div class="item-card tech bg-white rounded-[48px] p-7 shadow-2xl border-t-[10px] border-[#FDBA74] hover:translate-y-[-5px] transition-all duration-300">
+                <div class="h-72 bg-slate-50 rounded-[30px] mb-8 overflow-hidden border-4 border-[#FED7AA]">
+                    <img src="https://images.unsplash.com/photo-1610438235354-a6255e294906?auto=format&fit=crop&w=800&q=80" alt="AirPods" class="w-full h-full object-cover">
+                </div>
+                <div class="flex items-center justify-between mb-6">
+                    <span class="bg-[#FFF7ED] text-[#F97316] text-[10px] font-bold px-5 py-2 rounded-full uppercase italic border border-[#FDBA74]">MISSING</span>
+                    <span class="text-slate-400 text-xs font-semibold uppercase tracking-widest italic">MARCH 23, 2026</span>
+                </div>
+                <h3 class="text-3xl font-700 text-[#0F172A] mb-3">AirPods Pro</h3>
+                <p class="text-slate-500 text-lg mb-8 font-medium">Lost on Elm St, near gym.</p>
+                <div class="space-y-3 glass-orange p-5 rounded-[25px] mb-8 text-sm">
+                    <div><span class="text-[#F97316] font-bold">📍 LOST AT:</span> <span class="font-semibold text-slate-700">Elm St</span></div>
+                    <div><span class="text-[#F97316] font-bold">👤 OWNER:</span> <span class="font-semibold text-slate-700">Sarah Miller</span></div>
+                </div>
+                <button class="w-full inline-flex items-center justify-center bg-[#F97316] text-white py-5 rounded-[20px] font-bold text-xl hover:bg-[#EA580C] shadow-xl shadow-orange-100 transition-all">FOUND AIRPODS! 🎧</button>
+            </div>
+
+        </div>
+    </main>
+
+    <div id="reportModal" class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4 bg-[#0F172A]/80 backdrop-blur-md">
+        <div class="bg-white w-full max-w-2xl rounded-[50px] shadow-2xl overflow-hidden animate-modal">
+            <div class="bg-[#38BDF8] p-10 text-white flex justify-between items-start">
+                <div><h3 class="text-3xl font-900 tracking-tighter">New Report</h3><p class="text-blue-50 font-medium mt-2">Help the community reconnect.</p></div>
+                <button onclick="toggleModal()" class="bg-white/20 p-3 rounded-full hover:bg-white/30 transition">✕</button>
+            </div>
+            <form class="p-10 max-h-[75vh] overflow-y-auto no-scrollbar space-y-10">
+                <div class="grid md:grid-cols-2 gap-10">
+                    <div class="space-y-6">
+                        <h4 class="text-[#F97316] font-bold text-xs uppercase tracking-widest">The Item</h4>
+                        <div><label class="block text-xs font-bold mb-3 uppercase text-slate-400">Title*</label><input type="text" placeholder="Ex: Blue Keys" class="w-full p-5 bg-slate-50 border-2 border-slate-100 rounded-[20px] focus:border-[#38BDF8] outline-none font-bold"></div>
+                        <div><label class="block text-xs font-bold mb-3 uppercase text-slate-400">Date*</label><input type="date" class="w-full p-5 bg-slate-50 border-2 border-slate-100 rounded-[20px] focus:border-[#38BDF8] outline-none font-medium"></div>
+                        <div><label class="block text-xs font-bold mb-3 uppercase text-slate-400">Location*</label><textarea placeholder="Where was it?" rows="3" class="w-full p-5 bg-slate-50 border-2 border-slate-100 rounded-[20px] focus:border-[#38BDF8] outline-none resize-none font-medium"></textarea></div>
+                    </div>
+                    <div class="space-y-6">
+                        <h4 class="text-[#38BDF8] font-bold text-xs uppercase tracking-widest">Contact Info</h4>
+                        <div><label class="block text-xs font-bold mb-3 uppercase text-slate-400">Your Name*</label><input type="text" placeholder="Your full name" class="w-full p-5 bg-slate-50 border-2 border-slate-100 rounded-[20px] focus:border-[#38BDF8] outline-none font-bold"></div>
+                        <div><label class="block text-xs font-bold mb-3 uppercase text-slate-400">WhatsApp/Phone*</label><input type="tel" placeholder="(00) 00000-0000" class="w-full p-5 bg-slate-50 border-2 border-slate-100 rounded-[20px] focus:border-[#38BDF8] outline-none font-bold"></div>
+                        <div><label class="block text-xs font-bold mb-3 uppercase text-slate-400">Email (Optional)</label><input type="email" placeholder="email@example.com" class="w-full p-5 bg-slate-50 border-2 border-slate-100 rounded-[20px] focus:border-[#38BDF8] outline-none font-medium"></div>
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-[#22C55E] text-white py-6 rounded-[25px] font-bold text-xl shadow-xl shadow-green-100 hover:scale-[1.02] transition-all">POST TO FOUNDIT! ✨</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Função para abrir/fechar o formulário (Modal)
+        function toggleModal() {
+            const modal = document.getElementById('reportModal');
+            modal.classList.toggle('hidden');
+        }
+        
+        // Fechar modal ao clicar fora dele
+        window.onclick = (e) => { 
+            if(e.target == document.getElementById('reportModal')) toggleModal(); 
+        }
+
+        // Função para filtrar os itens no feed por categoria (Front-end apenas)
+        function filterItems(category) {
+            const cards = document.querySelectorAll('.item-card');
+            
+            cards.forEach(card => {
+                if (category === 'all' || card.classList.contains(category)) {
+                    card.classList.remove('hidden'); // Mostra o card
+                } else {
+                    card.classList.add('hidden');    // Esconde o card
+                }
+            });
+
+            // Opcional: Feedback visual nos botões de filtro (ativar o botão clicado)
+            updateActiveFilterButton(category);
+        }
+
+        // Função auxiliar para mudar o estilo do botão ativo
+        function updateActiveFilterButton(category) {
+            const buttons = document.querySelectorAll('section button');
+            buttons.forEach(btn => {
+                // Remove estilos ativos de todos
+                btn.classList.remove('bg-[#0F172A]', 'text-white', 'shadow-xl');
+                btn.classList.add('bg-white', 'border-slate-100', 'text-slate-600');
+                
+                // Adiciona estilos ativos ao botão correspondente
+                if (btn.innerText.toLowerCase().includes(category)) {
+                    btn.classList.remove('bg-white', 'border-slate-100', 'text-slate-600');
+                    btn.classList.add('bg-[#0F172A]', 'text-white', 'shadow-xl');
+                } else if (category === 'all' && btn.innerText.toLowerCase().includes('all')) {
+                    btn.classList.remove('bg-white', 'border-slate-100', 'text-slate-600');
+                    btn.classList.add('bg-[#0F172A]', 'text-white', 'shadow-xl');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
